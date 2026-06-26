@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lore Command - Engagement Operating System</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                "colors": {
+                    "surface-main": "#F8F9FC",
+                    "surface-deep": "#FFFFFF",
+                    "surface-variant": "#F0F4F9",
+                    "surface-container": "#F0F4F9",
+                    "surface-container-low": "#E8EDF5",
+                    "surface-container-lowest": "#DFE6F1",
+                    "surface-bright": "#FFFFFF",
+                    "surface-card": "#FFFFFF",
+                    "primary": "#6366F1",
+                    "primary-light": "#818CF8",
+                    "primary-dark": "#4F46E5",
+                    "primary-container": "#E0E7FF",
+                    "primary-soft": "rgba(99, 102, 241, 0.08)",
+                    "secondary": "#10B981",
+                    "secondary-container": "#D1FAE5",
+                    "secondary-soft": "rgba(16, 185, 129, 0.08)",
+                    "accent": "#F59E0B",
+                    "accent-container": "#FEF3C7",
+                    "accent-soft": "rgba(245, 158, 11, 0.08)",
+                    "terminal-bg": "#F8F9FC",
+                    "border-muted": "#E5E7EB",
+                    "border-soft": "#D1D5DB",
+                    "outline": "#9CA3AF",
+                    "outline-variant": "#E5E7EB",
+                    "on-surface": "#1F2937",
+                    "on-surface-variant": "#6B7280",
+                    "on-surface-light": "#9CA3AF",
+                    "status-active": "#10B981",
+                    "status-warning": "#F59E0B",
+                    "status-error": "#EF4444",
+                    "text-primary": "#1F2937",
+                    "text-secondary": "#6B7280",
+                    "text-muted": "#9CA3AF",
+                    "on-primary": "#FFFFFF",
+                    "on-secondary": "#FFFFFF",
+                },
+                "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "1.25rem",
+                    "xl": "1.5rem",
+                    "2xl": "2rem",
+                    "3xl": "2.5rem",
+                    "full": "9999px"
+                },
+                "boxShadow": {
+                    "soft": "0 2px 8px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06)",
+                    "soft-lg": "0 12px 32px rgba(17, 24, 39, 0.08), 0 4px 8px rgba(17, 24, 39, 0.04)",
+                    "glow": "0 8px 28px rgba(99, 102, 241, 0.28)"
+                },
+                "spacing": {
+                    "base": "4px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "container-max": "1280px",
+                    "gutter": "20px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "lg": "24px"
+                },
+                "fontFamily": {
+                    "status-tiny": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "code-snippet": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+                },
+                "fontSize": {
+                    "status-tiny": ["10px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["16px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "code-snippet": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    .glow-active {
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+    }
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F0F4F9;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #D1D5DB;
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #9CA3AF;
+    }
+    .modal-backdrop {
+        backdrop-filter: blur(8px);
+    }
+    .message-ai {
+        border-left: 3px solid #6366F1;
+    }
+    .message-user {
+        border-right: 3px solid #9CA3AF;
+    }
+</style>
+</head>
+<body class="bg-surface-main text-on-surface font-body-md h-screen overflow-hidden flex">
+
+<!-- NavigationDrawer -->
+<nav class="bg-surface-deep h-full w-72 border-r border-border-muted hidden md:flex flex-col sticky top-0 shrink-0 shadow-soft">
+    <div class="p-6 border-b border-border-muted">
+        <h1 class="font-headline-lg text-primary tracking-tight">Lore Command</h1>
+        <p class="font-status-tiny text-on-surface-variant mt-1">Field Debrief Orchestrator</p>
+    </div>
+    <div class="flex flex-col p-4 gap-2 mt-4 flex-1">
+        <a onclick="showView('mission-control')" id="nav-mission-control" class="flex items-center gap-3 px-5 py-3 mx-3 bg-primary text-white font-semibold rounded-2xl transition-all duration-300 ease-in-out glow-active cursor-pointer shadow-soft">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="font-label-md">Mission Control</span>
+        </a>
+        <a onclick="showView('debrief')" id="nav-debrief" class="flex items-center gap-3 px-5 py-3 mx-3 text-on-surface-variant hover:bg-primary-soft hover:text-primary rounded-2xl transition-all duration-300 ease-in-out cursor-pointer">
+            <span class="material-symbols-outlined">forum</span>
+            <span class="font-label-md">Debrief</span>
+        </a>
+        <a onclick="showView('pattern-library')" id="nav-pattern-library" class="flex items-center gap-3 px-5 py-3 mx-3 text-on-surface-variant hover:bg-primary-soft hover:text-primary rounded-2xl transition-all duration-300 ease-in-out cursor-pointer">
+            <span class="material-symbols-outlined">library_books</span>
+            <span class="font-label-md">Pattern Library</span>
+        </a>
+    </div>
+    <div class="p-4 border-t border-border-muted mt-auto">
+        <div class="flex items-center gap-2 mb-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-status-active shadow-soft"></div>
+            <span class="font-status-tiny text-on-surface-variant">System Online</span>
+        </div>
+        <a href="http://localhost:8081" target="_blank" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-2xl hover:bg-primary-soft">
+            <span class="material-symbols-outlined text-sm">external_link</span>
+            <span class="font-status-tiny">Open Jira</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto bg-surface-main relative">
+    
+    <!-- Mission Control View -->
+    <div id="view-mission-control" class="flex flex-col h-full">
+        <header class="sticky top-0 z-10 bg-surface-main/95 backdrop-blur-sm border-b border-border-muted px-8 py-6 flex justify-between items-end">
+            <div>
+                <h2 class="font-headline-lg text-on-surface mb-2">Mission Control</h2>
+                <div class="font-status-tiny text-primary tracking-wide flex items-center gap-4">
+                    <span id="active-deployments-count">Active Deployments: 0</span>
+                    <span class="w-1 h-1 bg-primary rounded-full opacity-50"></span>
+                    <span class="text-status-active">Status: Nominal</span>
+                </div>
+            </div>
+            <button onclick="openNewEngagementModal()" class="bg-primary text-white px-6 py-3 rounded-2xl font-label-md shadow-soft hover:shadow-glow transition-all duration-300 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">add</span>
+                New Deployment
+            </button>
+        </header>
+        <div class="p-8 flex-1">
+            <!-- Stats overview -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-surface-deep border border-border-muted rounded-2xl p-5 shadow-soft">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-label-md text-on-surface-variant uppercase tracking-wide">Active</span>
+                        <span class="material-symbols-outlined text-primary">rocket_launch</span>
+                    </div>
+                    <p id="stat-active" class="text-3xl font-bold text-on-surface">0</p>
+                    <p class="font-status-tiny text-on-surface-variant mt-1">Deployments</p>
+                </div>
+                <div class="bg-surface-deep border border-border-muted rounded-2xl p-5 shadow-soft">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-label-md text-on-surface-variant uppercase tracking-wide">On Track</span>
+                        <span class="material-symbols-outlined text-status-active">check_circle</span>
+                    </div>
+                    <p id="stat-ontrack" class="text-3xl font-bold text-status-active">0</p>
+                    <p class="font-status-tiny text-on-surface-variant mt-1">Healthy</p>
+                </div>
+                <div class="bg-surface-deep border border-border-muted rounded-2xl p-5 shadow-soft">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-label-md text-on-surface-variant uppercase tracking-wide">At Risk</span>
+                        <span class="material-symbols-outlined text-status-warning">warning</span>
+                    </div>
+                    <p id="stat-atrisk" class="text-3xl font-bold text-status-warning">0</p>
+                    <p class="font-status-tiny text-on-surface-variant mt-1">Need attention</p>
+                </div>
+                <div class="bg-surface-deep border border-border-muted rounded-2xl p-5 shadow-soft">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-label-md text-on-surface-variant uppercase tracking-wide">Blocked</span>
+                        <span class="material-symbols-outlined text-status-error">block</span>
+                    </div>
+                    <p id="stat-blocked" class="text-3xl font-bold text-status-error">0</p>
+                    <p class="font-status-tiny text-on-surface-variant mt-1">Escalated</p>
+                </div>
+            </div>
+
+            <!-- Engagements -->
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-headline-md text-on-surface">Engagements</h3>
+                <span id="active-deployments-count" class="font-status-tiny text-on-surface-variant">Active Deployments: 0</span>
+            </div>
+            <div id="engagement-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Debrief View -->
+    <div id="view-debrief" class="flex flex-col h-full hidden">
+        <header class="sticky top-0 z-10 bg-surface-main/95 backdrop-blur-sm border-b border-border-muted px-8 py-6 flex justify-between items-end">
+            <div>
+                <h2 class="font-headline-lg text-on-surface mb-2">Debrief Session</h2>
+                <div class="font-status-tiny text-primary tracking-wide flex items-center gap-4">
+                    <span id="debrief-engagement-name">Engagement: -</span>
+                    <span class="w-1 h-1 bg-primary rounded-full opacity-50"></span>
+                    <span id="debrief-mode" class="text-status-active">Brain Dump</span>
+                </div>
+            </div>
+            <button onclick="showView('mission-control')" class="bg-surface-container border border-border-muted text-on-surface px-6 py-3 rounded-2xl font-label-md hover:bg-surface-container-low transition-colors shadow-soft">
+                Back to Mission Control
+            </button>
+        </header>
+        <div class="flex-1 flex overflow-hidden">
+            <!-- Brain Dump Panel -->
+            <div class="flex-1 flex flex-col border-r border-border-muted">
+                <div class="p-6 border-b border-border-muted">
+                    <h3 class="font-headline-md text-on-surface">Brain Dump</h3>
+                    <p class="font-body-sm text-on-surface-variant mt-1">Just talk it out. Lore will infer the tasks and push them to the board.</p>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6">
+                    <textarea id="debrief-input" class="w-full h-full min-h-[300px] bg-surface-deep border border-border-muted rounded-2xl p-5 text-on-surface resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md shadow-soft" placeholder="e.g. We finally got the auth service stable but the LDAP bridge config is still fragile. Need someone to document the scope mappings before handoff. Customer is also waiting on legal sign-off for data residency, that's been blocked for over a week..."></textarea>
+                </div>
+                <div class="p-6 border-t border-border-muted">
+                    <div class="flex gap-3">
+                        <button onclick="toggleVoiceInput()" id="voice-button" class="bg-surface-container border border-border-muted text-on-surface px-5 rounded-2xl hover:bg-surface-container-low transition-colors flex items-center justify-center shadow-soft">
+                            <span class="material-symbols-outlined">mic</span>
+                        </button>
+                        <button onclick="processBrainDump()" id="btn-process-debrief" class="flex-1 bg-primary text-white px-6 py-3 rounded-2xl font-label-md shadow-soft hover:shadow-glow transition-all duration-300">
+                            Process Debrief
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Extracted Tasks Panel -->
+            <div class="w-96 flex flex-col bg-surface-container-low">
+                <div class="p-6 border-b border-border-muted flex justify-between items-center">
+                    <h3 class="font-headline-md text-on-surface">Extracted Tasks</h3>
+                    <button onclick="pushToSlack()" id="btn-push-slack" class="hidden bg-primary text-white px-4 py-2 rounded-xl font-label-md shadow-soft hover:shadow-glow transition-all duration-300 text-sm">
+                        Notify Teams
+                    </button>
+                </div>
+                <div id="document-content" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <div class="text-center text-on-surface-variant">
+                        <p class="font-code-snippet text-lg">No Tasks Yet</p>
+                        <p class="font-body-md mt-2">Process a debrief to see inferred tasks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pattern Library View -->
+    <div id="view-pattern-library" class="flex flex-col h-full hidden">
+        <header class="sticky top-0 z-10 bg-surface-main/90 backdrop-blur-sm border-b border-outline-variant px-xl py-lg">
+            <h2 class="font-headline-lg text-on-surface mb-xs">Pattern Library</h2>
+            <p class="font-body-md text-on-surface-variant">Cross-engagement patterns and insights</p>
+        </header>
+        <div class="p-xl flex-1">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                <!-- LDAP Pattern Card -->
+                <article class="bg-surface-container-lowest border border-border-muted rounded-xl hover:border-primary transition-colors flex flex-col">
+                    <div class="p-md border-b border-border-muted bg-surface-deep">
+                        <div class="flex items-center gap-sm mb-xs">
+                            <span class="material-symbols-outlined text-primary">security</span>
+                            <h3 class="font-headline-sm text-on-surface">Legacy LDAP Integration</h3>
+                        </div>
+                        <span class="font-status-tiny text-outline">PATTERN_ID: LDAP-001</span>
+                    </div>
+                    <div class="p-md flex-1">
+                        <p class="font-body-md text-on-surface mb-sm">Custom OIDC implementation bridging legacy LDAP systems. Common in enterprise customers with existing identity providers.</p>
+                        <div class="mt-md pt-md border-t border-border-muted border-dashed">
+                            <p class="font-status-tiny text-outline mb-xs">SOURCE_ENGAGEMENT</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">ACME_CORP_2024</p>
+                        </div>
+                        <div class="mt-sm">
+                            <p class="font-status-tiny text-outline mb-xs">OCCURRENCES</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">3_ENGAGEMENTS</p>
+                        </div>
+                    </div>
+                    <div class="p-md border-t border-border-muted bg-surface-deep">
+                        <button class="w-full bg-surface-variant border border-outline-variant text-on-surface px-md py-xs rounded-DEFAULT font-label-md uppercase hover:bg-surface-bright transition-colors text-xs">
+                            VIEW_PATTERN
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Bridge Config Pattern Card -->
+                <article class="bg-surface-container-lowest border border-border-muted rounded-xl hover:border-primary transition-colors flex flex-col">
+                    <div class="p-md border-b border-border-muted bg-surface-deep">
+                        <div class="flex items-center gap-sm mb-xs">
+                            <span class="material-symbols-outlined text-primary">settings</span>
+                            <h3 class="font-headline-sm text-on-surface">Hardcoded Scope Mappings</h3>
+                        </div>
+                        <span class="font-status-tiny text-outline">PATTERN_ID: CONFIG-042</span>
+                    </div>
+                    <div class="p-md flex-1">
+                        <p class="font-body-md text-on-surface mb-sm">Configuration files with hardcoded scope mappings that break permission models silently on edit. High-risk pattern requiring documentation.</p>
+                        <div class="mt-md pt-md border-t border-border-muted border-dashed">
+                            <p class="font-status-tiny text-outline mb-xs">SOURCE_ENGAGEMENT</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">ACME_CORP_2024</p>
+                        </div>
+                        <div class="mt-sm">
+                            <p class="font-status-tiny text-outline mb-xs">OCCURRENCES</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">1_ENGAGEMENT</p>
+                        </div>
+                    </div>
+                    <div class="p-md border-t border-border-muted bg-surface-deep">
+                        <button class="w-full bg-surface-variant border border-outline-variant text-on-surface px-md py-xs rounded-DEFAULT font-label-md uppercase hover:bg-surface-bright transition-colors text-xs">
+                            VIEW_PATTERN
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Data Residency Pattern Card -->
+                <article class="bg-surface-container-lowest border border-border-muted rounded-xl hover:border-primary transition-colors flex flex-col">
+                    <div class="p-md border-b border-border-muted bg-surface-deep">
+                        <div class="flex items-center gap-sm mb-xs">
+                            <span class="material-symbols-outlined text-primary">storage</span>
+                            <h3 class="font-headline-sm text-on-surface">Data Residency Blockers</h3>
+                        </div>
+                        <span class="font-status-tiny text-outline">PATTERN_ID: LEGAL-015</span>
+                    </div>
+                    <div class="p-md flex-1">
+                        <p class="font-body-md text-on-surface mb-sm">Legal team sign-off delays for data residency requirements. Common blocker in international deployments. Average delay: 8+ days.</p>
+                        <div class="mt-md pt-md border-t border-border-muted border-dashed">
+                            <p class="font-status-tiny text-outline mb-xs">SOURCE_ENGAGEMENT</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">VOLTA_SYSTEMS_2024</p>
+                        </div>
+                        <div class="mt-sm">
+                            <p class="font-status-tiny text-outline mb-xs">OCCURRENCES</p>
+                            <p class="font-code-snippet text-on-surface-variant text-xs">5_ENGAGEMENTS</p>
+                        </div>
+                    </div>
+                    <div class="p-md border-t border-border-muted bg-surface-deep">
+                        <button class="w-full bg-surface-variant border border-outline-variant text-on-surface px-md py-xs rounded-DEFAULT font-label-md uppercase hover:bg-surface-bright transition-colors text-xs">
+                            VIEW_PATTERN
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+    
+</main>
+
+<!-- New Engagement Modal -->
+<div id="new-engagement-modal" class="fixed inset-0 bg-black/50 modal-backdrop hidden items-center justify-center z-50">
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-lg w-full max-w-md">
+        <h3 class="font-headline-md text-on-surface mb-md">New Deployment</h3>
+        <div class="space-y-md">
+            <div>
+                <label class="font-label-md text-on-surface-variant block mb-xs">COMPANY_NAME</label>
+                <input type="text" id="new-company-name" class="w-full bg-surface-deep border border-outline-variant rounded-DEFAULT p-sm text-on-surface focus:outline-none focus:border-primary font-code-snippet" placeholder="ACME_CORP">
+            </div>
+            <div>
+                <label class="font-label-md text-on-surface-variant block mb-xs">LEAD_FDE</label>
+                <input type="text" id="new-fde-name" class="w-full bg-surface-deep border border-outline-variant rounded-DEFAULT p-sm text-on-surface focus:outline-none focus:border-primary font-code-snippet" placeholder="J.KOWALSKI">
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+                <div>
+                    <label class="font-label-md text-on-surface-variant block mb-xs">CURRENT_WEEK</label>
+                    <input type="number" id="new-week" class="w-full bg-surface-deep border border-outline-variant rounded-DEFAULT p-sm text-on-surface focus:outline-none focus:border-primary font-code-snippet" value="1" min="1" max="12">
+                </div>
+                <div>
+                    <label class="font-label-md text-on-surface-variant block mb-xs">TOTAL_WEEKS</label>
+                    <input type="number" id="new-total-weeks" class="w-full bg-surface-deep border border-outline-variant rounded-DEFAULT p-sm text-on-surface focus:outline-none focus:border-primary font-code-snippet" value="12" min="1">
+                </div>
+            </div>
+        </div>
+        <div class="flex gap-sm mt-lg">
+            <button onclick="closeNewEngagementModal()" class="flex-1 bg-surface-variant border border-outline-variant text-on-surface px-md py-sm rounded-DEFAULT font-label-md uppercase hover:bg-surface-bright transition-colors">
+                CANCEL
+            </button>
+            <button onclick="createEngagement()" class="flex-1 bg-primary text-on-primary px-md py-sm rounded-DEFAULT font-label-md uppercase hover:bg-primary-container transition-colors">
+                INITIALIZE
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js?v=6"></script>
+</body>
+</html>
